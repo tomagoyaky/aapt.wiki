@@ -13,31 +13,19 @@
 ## 0x02 aapt编译后生成的位置(相对于aapt源码目录)
 `$ll ../../../../out/host/linux-x86/obj/EXECUTABLES/aapt_intermediates/`
 ## 0x03 源码修改
-> 这里对分析步骤做个记录  ``
-* 从main函数开始:main()->handleCommand()->doPackage()->buildResources()
+`$vi WORKING_DIRECTORY/frameworks/base/tools/aapt/Main.cpp`  
+> 这里对分析步骤做个记录，从main函数开始:  
+> main()->handleCommand()->doPackage()->buildResources()  
 
 ```cpp
 status_t buildResources(Bundle* bundle, const sp<AaptAssets>& assets)
 {
-    // First, look for a package file to parse.  This is required to
-    // be able to generate the resource information.
-    sp<AaptGroup> androidManifestFile =
-            assets->getFiles().valueFor(String8("AndroidManifest.xml"));
-    ...
+
+    sp<AaptGroup> androidManifestFile = assets->getFiles().valueFor(String8("AndroidManifest.xml"));
     status_t err = parsePackage(bundle, assets, androidManifestFile);
-    ...
-
-    NOISY(printf("Creating resources for package %s\n",
-                 assets->getPackage().string()));
-
     ResourceTable table(bundle, String16(assets->getPackage()));
     err = table.addIncludedResources(bundle, assets);
-    if (err != NO_ERROR) {
-        return err;
-    }
-
-    NOISY(printf("Found %d included resource packages\n", (int)table.size()));
-
+   
     // Standard flags for compiled XML and optional UTF-8 encoding
     int xmlFlags = XML_COMPILE_STANDARD_RESOURCE;
 
@@ -718,3 +706,8 @@ status_t buildResources(Bundle* bundle, const sp<AaptAssets>& assets)
 ```
 ## 0x04 编译命令
 `make aapt`
+## 0x05 部署说明
+1. 脚本部署  
+`python patchApplay.py {Your_Android_SDK_Home_Path}`
+2. 手动部署  
+`将{Your_Android_SDK_Home_Path}目录中的aapt进行备份后，把aapt拷贝至{Your_Android_SDK_Home_Path}/build-tools/{SDK_Version}/目录下。注意：{SDK_Version}一定要和编译的时候选择的targetVersion保持一致`
