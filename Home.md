@@ -5,6 +5,7 @@
  * [Android插件化开发之OpenAtlas资源打包工具补丁aapt的编译](http://blog.csdn.net/sbsujjbcy/article/details/47778879)  
  * [如何修改android aapt源码实现自定义package ID](http://blog.chinaunix.net/uid-28764633-id-5395048.html)  
  * [美团Android资源混淆保护实践](http://www.cnblogs.com/jhj117/p/4894767.html)  
+ * Proguard源码Obfuscation部分命名规则  
 
 ***
 
@@ -24,6 +25,9 @@ status_t buildResources(Bundle* bundle, const sp<AaptAssets>& assets){
         sp<AaptFile> file = grp->getFiles().valueAt(0);
         ResXMLTree block;
         status_t err = parseXMLResource(file, &block);
+        ...
+        makeFileResources(bundle, assets, &table, layouts, "layout");
+        ...
     };
 }
 ```
